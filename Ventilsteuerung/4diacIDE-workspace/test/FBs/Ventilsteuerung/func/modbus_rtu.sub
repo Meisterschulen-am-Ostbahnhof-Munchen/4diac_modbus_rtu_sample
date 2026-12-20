@@ -11,7 +11,7 @@
 	<SubAppInterfaceList>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="CLIENT_8" Type="CLIENT_8" x="1586.67" y="353.33">
+		<FB Name="CLIENT_8" Type="iec61499::net::CLIENT_8" x="1600" y="400">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="ID" Value="modbus_const::ID_01_RTU"/>
 			<Parameter Name="SD_1" Value="BYTE#16#1"/>
@@ -40,25 +40,25 @@
 		<SubApp Name="RD_8_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="3500">
 		</SubApp>
 		<EventConnections>
-			<Connection Source="CLIENT_8.INITO" Destination="CLIENT_8.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_1_BOOL.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_2_BOOL.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_3_BOOL.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_4_BOOL.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_5_BOOL.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_6_BOOL.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_7_BOOL.REQ"/>
-			<Connection Source="CLIENT_8.CNF" Destination="RD_8_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.INITO" Destination="CLIENT_8.REQ" dx1="66.67" dx2="66.67" dy="-226.67"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_1_BOOL.REQ" dx1="426.67"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_2_BOOL.REQ" dx1="420"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_3_BOOL.REQ" dx1="420"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_4_BOOL.REQ" dx1="420"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_5_BOOL.REQ" dx1="420"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_6_BOOL.REQ" dx1="420"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_7_BOOL.REQ" dx1="420"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_8_BOOL.REQ" dx1="420"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="CLIENT_8.RD_1" Destination="RD_1_BOOL.IN"/>
-			<Connection Source="CLIENT_8.RD_2" Destination="RD_2_BOOL.IN"/>
-			<Connection Source="CLIENT_8.RD_3" Destination="RD_3_BOOL.IN"/>
-			<Connection Source="CLIENT_8.RD_4" Destination="RD_4_BOOL.IN"/>
-			<Connection Source="CLIENT_8.RD_5" Destination="RD_5_BOOL.IN"/>
-			<Connection Source="CLIENT_8.RD_6" Destination="RD_6_BOOL.IN"/>
-			<Connection Source="CLIENT_8.RD_7" Destination="RD_7_BOOL.IN"/>
-			<Connection Source="CLIENT_8.RD_8" Destination="RD_8_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_1" Destination="RD_1_BOOL.IN" dx1="460"/>
+			<Connection Source="CLIENT_8.RD_2" Destination="RD_2_BOOL.IN" dx1="493.33"/>
+			<Connection Source="CLIENT_8.RD_3" Destination="RD_3_BOOL.IN" dx1="586.67"/>
+			<Connection Source="CLIENT_8.RD_4" Destination="RD_4_BOOL.IN" dx1="553.33"/>
+			<Connection Source="CLIENT_8.RD_5" Destination="RD_5_BOOL.IN" dx1="520"/>
+			<Connection Source="CLIENT_8.RD_6" Destination="RD_6_BOOL.IN" dx1="486.67"/>
+			<Connection Source="CLIENT_8.RD_7" Destination="RD_7_BOOL.IN" dx1="453.33"/>
+			<Connection Source="CLIENT_8.RD_8" Destination="RD_8_BOOL.IN" dx1="386.67"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>

@@ -27,12 +27,12 @@
 			<Parameter Name="IN2" Value="BYTE#0"/>
 		</FB>
 		<EventConnections>
-			<Connection Source="REQ" Destination="F_NE.REQ"/>
-			<Connection Source="F_NE.CNF" Destination="CNF"/>
+			<Connection Source="REQ" Destination="F_NE.REQ" dx1="720"/>
+			<Connection Source="F_NE.CNF" Destination="CNF" dx1="3146.67"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="IN" Destination="F_NE.IN1"/>
-			<Connection Source="F_NE.OUT" Destination="OUT"/>
+			<Connection Source="IN" Destination="F_NE.IN1" dx1="393.33"/>
+			<Connection Source="F_NE.OUT" Destination="OUT" dx1="3253.33"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>
