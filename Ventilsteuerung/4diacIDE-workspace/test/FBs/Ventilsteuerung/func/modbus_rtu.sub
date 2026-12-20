@@ -2,6 +2,8 @@
 <SubAppType Name="modbus_rtu" Comment="Subapplication Type">
 	<Identification Standard="61499-2">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-20" Remarks="RD_1..RD_8 ueber COIL_BYTE_TO_BOOL verbunden, INITO-&gt;REQ">
+	</VersionInfo>
 	<VersionInfo Version="1.0" Author="franz" Date="2025-01-31">
 	</VersionInfo>
 	<CompilerInfo>
@@ -21,5 +23,42 @@
 			<Parameter Name="SD_7" Value="BYTE#16#1"/>
 			<Parameter Name="SD_8" Value="BYTE#16#0"/>
 		</FB>
+		<SubApp Name="RD_1_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="0">
+		</SubApp>
+		<SubApp Name="RD_2_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="500">
+		</SubApp>
+		<SubApp Name="RD_3_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="1000">
+		</SubApp>
+		<SubApp Name="RD_4_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="1500">
+		</SubApp>
+		<SubApp Name="RD_5_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="2000">
+		</SubApp>
+		<SubApp Name="RD_6_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="2500">
+		</SubApp>
+		<SubApp Name="RD_7_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="3000">
+		</SubApp>
+		<SubApp Name="RD_8_BOOL" Type="COIL_BYTE_TO_BOOL" x="3200" y="3500">
+		</SubApp>
+		<EventConnections>
+			<Connection Source="CLIENT_8.INITO" Destination="CLIENT_8.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_1_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_2_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_3_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_4_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_5_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_6_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_7_BOOL.REQ"/>
+			<Connection Source="CLIENT_8.CNF" Destination="RD_8_BOOL.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="CLIENT_8.RD_1" Destination="RD_1_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_2" Destination="RD_2_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_3" Destination="RD_3_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_4" Destination="RD_4_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_5" Destination="RD_5_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_6" Destination="RD_6_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_7" Destination="RD_7_BOOL.IN"/>
+			<Connection Source="CLIENT_8.RD_8" Destination="RD_8_BOOL.IN"/>
+		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="COIL_BYTE_TO_BOOL" Comment="Modbus-Coil oder Discrete Input (BYTE 0/1 vom CLIENT-RD-Ausgang) als BOOL: OUT = IN &lt;&gt; BYTE#0">
+	<Identification Standard="61499-2">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-20">
+	</VersionInfo>
+	<CompilerInfo>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<SubAppEventInputs>
+			<SubAppEvent Name="REQ" Type="Event" Comment="Normal Execution Request">
+			</SubAppEvent>
+		</SubAppEventInputs>
+		<SubAppEventOutputs>
+			<SubAppEvent Name="CNF" Type="Event" Comment="Execution Confirmation">
+			</SubAppEvent>
+		</SubAppEventOutputs>
+		<InputVars>
+			<VarDeclaration Name="IN" Type="BYTE" Comment="Coil/Discrete Input vom RD-Ausgang (0 oder 1)"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="OUT" Type="BOOL" Comment="TRUE, wenn IN ungleich 0"/>
+		</OutputVars>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="F_NE" Type="iec61131::comparison::F_NE" x="1000" y="0">
+			<Parameter Name="IN2" Value="BYTE#0"/>
+		</FB>
+		<EventConnections>
+			<Connection Source="REQ" Destination="F_NE.REQ"/>
+			<Connection Source="F_NE.CNF" Destination="CNF"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="IN" Destination="F_NE.IN1"/>
+			<Connection Source="F_NE.OUT" Destination="OUT"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>
