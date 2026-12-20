@@ -2,15 +2,25 @@
 <GlobalConstants Name="modbus_const" Comment="Global constants" >
 	<Identification Standard="61499-1">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-18" Remarks="Modbus-IDs mit eclipse4diac::modbus::F_ModbusCreate*Id gebaut">
+	</VersionInfo>
 	<VersionInfo Version="1.0" Author="franz" Date="2024-08-18">
 	</VersionInfo>
 	<CompilerInfo>
 	</CompilerInfo>
 	<GlobalConstants>
-		<VarDeclaration Name="ID_01_RTU" Type="WSTRING" InitialValue="&quot;modbus[rtu:/dev/uart/1:9600:N:8:1:delay:1:500:c0..7:c0..7]&quot;"/>
+		<VarDeclaration Name="RTU_DEVICE" Type="WSTRING" Comment="serielle Schnittstelle" InitialValue="&quot;/dev/uart/1&quot;"/>
+		<VarDeclaration Name="RTU_BAUD" Type="UDINT" InitialValue="9600"/>
+		<VarDeclaration Name="RTU_SLAVE" Type="USINT" Comment="Slave-ID" InitialValue="1"/>
+		<VarDeclaration Name="RTU_POLL" Type="UDINT" Comment="Pollintervall in ms" InitialValue="500"/>
+		<VarDeclaration Name="ID_01_RTU" Type="WSTRING" Comment="8 Coils lesen und 8 Coils schreiben" InitialValue="eclipse4diac::modbus::F_ModbusCreateRtuId(RTU_DEVICE, RTU_BAUD, &quot;N&quot;, 8, 1, &quot;delay&quot;, RTU_SLAVE, RTU_POLL, eclipse4diac::modbus::F_ModbusCreateAddress(&quot;c&quot;, 0, 7), eclipse4diac::modbus::F_ModbusCreateAddress(&quot;c&quot;, 0, 7))"/>
 	</GlobalConstants>
 	<OriginalSource><![CDATA[VAR_GLOBAL CONSTANT
-	ID_01_RTU : WSTRING := "modbus[rtu:/dev/uart/1:9600:N:8:1:delay:1:500:c0..7:c0..7]";
+	RTU_DEVICE : WSTRING := "/dev/uart/1"; // serielle Schnittstelle
+	RTU_BAUD : UDINT := 9600;
+	RTU_SLAVE : USINT := 1; // Slave-ID
+	RTU_POLL : UDINT := 500; // Pollintervall in ms
+	ID_01_RTU : WSTRING := eclipse4diac::modbus::F_ModbusCreateRtuId(RTU_DEVICE, RTU_BAUD, "N", 8, 1, "delay", RTU_SLAVE, RTU_POLL, eclipse4diac::modbus::F_ModbusCreateAddress("c", 0, 7), eclipse4diac::modbus::F_ModbusCreateAddress("c", 0, 7)); // 8 Coils lesen und 8 Coils schreiben
 END_VAR
 
 ]]></OriginalSource>
